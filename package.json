@@ -21,8 +21,8 @@
     ]
   },
   "private": true,
-  "dependencies": {
-    "@angular/animations": "^20.3.16",
+ "dependencies": {
+    "@angular/animations": "^20.3.0",
     "@angular/common": "^20.3.0",
     "@angular/compiler": "^20.3.0",
     "@angular/core": "^20.3.0",
@@ -34,14 +34,14 @@
     "@ngx-translate/http-loader": "^17.0.0",
     "@tailwindcss/postcss": "^4.2.0",
     "flowbite": "^4.0.1",
-    "ngx-spinner": "^21.0.0",
-    "ngx-toastr": "^20.0.5",
+    "ngx-spinner": "^17.0.0",
+    "ngx-toastr": "^19.0.0",
     "postcss": "^8.5.6",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.2.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
-  },
+},
   "devDependencies": {
     "@angular/build": "^20.3.13",
     "@angular/cli": "^20.3.13",
