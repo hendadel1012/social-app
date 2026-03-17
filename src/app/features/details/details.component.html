@@ -1,0 +1,262 @@
+
+	  <div class="bg-white rounded-[16px] my-3 shadow-sm border border-slate-200 p-4 font-sans max-w-4xl mx-auto mt-20">
+        <!-- user details  -->
+        <div class="flex items-start justify-between mb-3">
+          <div class="flex items-center gap-3">
+            <img
+              [src]="PostDetails.user.photo"
+              [alt]="PostDetails.user.name"
+              class="size-10 rounded-full object-cover shrink-0 bg-slate-100 border border-slate-50"
+            />
+
+            <div>
+              <span
+                class="text-[15px] font-bold text-slate-900 leading-tight hover:underline cursor-pointer"
+                >{{PostDetails.user.name}}</span
+              >
+              <div class="flex items-center text-[13px] text-slate-500 mt-0.5 gap-1">
+                <span class="hover:underline cursor-pointer">{{PostDetails.user.username}}</span>
+                <span>&middot;</span>
+                <span class="hover:underline cursor-pointer">{{PostDetails.createdAt |date}}</span>
+                <span>&middot;</span>
+
+                <div
+                  class="p-0 w-fit items-center bg-neutral-secondary-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+                >
+                  <select [disabled]="PostDetails.user._id!==userId"
+                    class="border-none bg-transparent cursor-pointer ring-0 py-0 px-2 text-xs"
+                  >
+                    <option  [selected]=" PostDetails.privacy==='public' " value="public">public</option>
+                    <option [selected]=" PostDetails.privacy==='following' " value="following">followers</option>
+                    <option [selected]=" PostDetails.privacy==='only_me' " value="only_me">only me</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+               <div class="relative group">
+              <button
+                id="dropdownMenuIconButton"
+                data-dropdown-toggle="dropdownDots"
+                class="text-heading bg-neutral-primary box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base text-sm p-2 focus:outline-none"
+                type="button"
+              >
+                <svg
+                  class="w-6 h-6"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width="3"
+                    d="M12 6h.01M12 12h.01M12 18h.01"
+                  />
+                </svg>
+              </button>
+
+              <!-- Dropdown menu -->
+              <div
+                id="dropdownDots"
+                class="z-30 hidden group-hover:block absolute bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+              >
+                <ul
+                  class="p-2 text-sm text-body font-medium"
+                  aria-labelledby="dropdownMenuIconButton"
+                >
+                  <li>
+                     <button (click)="bookmarkOrUnbookmark(PostDetails._id)"
+                      class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                    >
+                     @if (PostDetails.bookmarked==true) {
+                       Unsave Post
+                     }
+                     @else {
+                      Save Post
+                     }
+                    </button>
+                    @if (PostDetails.user._id===userId) {
+                     <button
+                      (click)="startEdit()"
+                      class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                    >
+                      Edit post
+                    </button>
+                    <button
+                    (click)="deletePostItem(PostDetails._id)"
+                      class="inline-flex text-red-700 items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                    >
+                      Delete post
+                    </button>
+                   }
+                  </li>
+                </ul>
+              </div>
+            </div>
+        </div>
+
+         @if (PostDetails.bookmarked==true) {
+        <span class="bg-blue-100 text-2xs text-blue-500 font-bold rounded-2xl px-3 py-1">Saved</span>
+        }
+
+        <!-- post content  -->
+        <div class="text-[15px] text-slate-900 mb-4">
+
+        @if(!isEditing){
+
+          @if(!PostDetails.isShare){
+
+            @if(PostDetails.body){
+              <p class="wrap-break-word whitespace-pre-wrap">{{PostDetails.body}}</p>
+            }
+
+            @if(PostDetails.image){
+              <img
+                [src]="PostDetails.image"
+                class="w-full max-h-90 object-cover rounded shadow mt-2"
+              />
+            }
+
+          }
+
+        }
+
+        @if(isEditing){
+
+          <div class="space-y-3">
+
+            <textarea
+              [(ngModel)]="editBody"
+              class="w-full border border-slate-300 rounded-lg p-2 resize-none"
+              rows="3"
+            ></textarea>
+
+            <div class="flex gap-2">
+
+              <button
+                (click)="saveEdit()"
+                class="bg-blue-500 text-white px-4 py-1 rounded-lg"
+              >
+                Save
+              </button>
+
+              <button
+                (click)="cancelEdit()"
+                class="bg-gray-200 px-4 py-1 rounded-lg"
+              >
+                Cancel
+              </button>
+
+            </div>
+
+          </div>
+
+          }
+          <!-- \\\\\\\\\\\\\\\Share -->
+          @if(PostDetails.isShare){
+
+
+            @if(PostDetails.body){
+              <p class="mb-3">{{PostDetails.body}}</p>
+            }
+
+            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+
+              <div class="flex items-center gap-2 mb-2">
+
+                <img
+                  [src]="PostDetails.sharedPost?.user?.photo"
+                  class="w-8 h-8 rounded-full"
+                />
+
+                <span class="font-semibold text-sm">
+                  {{PostDetails.sharedPost?.user?.name}}
+                </span>
+
+                <span class="text-xs text-slate-500">
+                  {{PostDetails.sharedPost?.user?.username}}
+                </span>
+
+              </div>
+
+              @if(PostDetails.sharedPost?.body){
+                <p class="text-sm mb-2">
+                  {{PostDetails.sharedPost?.body}}
+                </p>
+              }
+
+              @if(PostDetails.sharedPost?.image){
+                <img
+                  [src]="PostDetails.sharedPost?.image"
+                  class="w-full max-h-80 object-cover rounded-lg"
+                />
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- like share comments  counts & view details -->
+        <div class="flex items-center justify-between text-[13px] text-slate-500 mb-3 px-1">
+          <div class="flex items-center gap-1.5 cursor-pointer hover:underline">
+            <div
+              class="w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xs"
+            >
+              <i class="fa-solid fa-thumbs-up"></i>
+            </div>
+            <span>{{PostDetails.likesCount}} likes</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="cursor-pointer hover:underline">{{PostDetails.sharesCount}} shares</span>
+            <span class="cursor-pointer hover:underline">{{PostDetails.commentsCount}} comments</span>
+          </div>
+        </div>
+
+        <hr class="border-t border-slate-200 mb-1" />
+
+        <!-- buttons like - comment - share -->
+        <div class="flex items-center justify-between px-1 py-1">
+           @if(PostDetails.likes.includes(userId)){
+           <button (click)="likeOrUnlike(PostDetails._id)"
+            class="flex-1 cursor-pointer flex items-center justify-center gap-2 text-blue-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+          >
+            <i class="fa-solid fa-thumbs-up text-lg"></i>
+            Liked
+          </button>
+         }@else {
+          <button (click)="likeOrUnlike(PostDetails._id)"
+            class="flex-1 cursor-pointer flex items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+          >
+            <i class="fa-regular fa-thumbs-up text-lg"></i>
+            Like
+          </button>
+         }
+
+          <button
+          #el
+            class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+          >
+            <i class="fa-regular fa-message text-lg"></i>
+            Comment
+          </button>
+          <button
+            class="flex-1 flex cursor-pointer items-center justify-center gap-2 text-slate-600 font-semibold text-[14px] hover:bg-slate-50 py-2 rounded-lg transition-colors"
+          >
+            <i class="fa-solid fa-share text-lg"></i>
+            Share
+          </button>
+        </div>
+
+        <hr class="border-t border-slate-200 mt-1 mb-4" />
+
+         @defer (on interaction(el)) {
+          <app-comment-post [postId]="PostDetails._id"></app-comment-post>
+        }
+      </div>

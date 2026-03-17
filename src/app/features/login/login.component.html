@@ -1,0 +1,110 @@
+<btnLang class="absolute inset-e-0 mt-4 me-3"></btnLang>
+<section class="min-h-screen flex justify-between items-center">
+  <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 my-20">
+
+    <div class="space-y-8 ms-7">
+      <div>
+        <h1 class="text-5xl font-extrabold text-mainColor mb-4">
+          {{ 'BRANDING.TITLE' | translate }}
+        </h1>
+        <p class="text-gray-700 text-lg max-w-xl">
+          {{ 'BRANDING.SUBTITLE' | translate }}
+        </p>
+      </div>
+
+      <div class="bg-white border border-blue-100 rounded-2xl shadow-md p-8">
+        <p class="text-mainColor text-sm font-bold tracking-wider mb-3 uppercase">
+          {{ 'BRANDING.ABOUT.LABEL' | translate }}
+        </p>
+        <h2 class="text-xl font-bold text-gray-800 mb-4">
+          {{ 'BRANDING.ABOUT.HEADING' | translate }}
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          {{ 'BRANDING.ABOUT.DESCRIPTION' | translate }}
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="border rounded-xl p-4 text-center">
+            <p class="text-mainColor font-bold text-lg">2012</p>
+            <p class="text-gray-500 text-sm font-bold">{{ 'BRANDING.STATS.FOUNDED' | translate }}</p>
+          </div>
+          <div class="border rounded-xl p-4 text-center">
+            <p class="text-mainColor font-bold text-lg">40K+</p>
+            <p class="text-gray-500 text-sm font-bold">{{ 'BRANDING.STATS.GRADUATES' | translate }}</p>
+          </div>
+          <div class="border rounded-xl p-4 text-center">
+            <p class="text-mainColor font-bold text-lg">50+</p>
+            <p class="text-gray-500 text-sm font-bold">{{ 'BRANDING.STATS.PARTNERS' | translate }}</p>
+          </div>
+          <div class="border rounded-xl p-4 text-center">
+            <p class="text-mainColor font-bold text-lg">5</p>
+            <p class="text-gray-500 text-sm font-bold">{{ 'BRANDING.STATS.BRANCHES' | translate }}</p>
+          </div>
+          <div class="border rounded-xl p-4 text-center col-span-2 md:col-span-1">
+            <p class="text-mainColor font-bold text-lg">20</p>
+            <p class="text-gray-500 text-sm font-bold">{{ 'BRANDING.STATS.DIPLOMAS' | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="bg-white w-full max-w-md rounded-2xl shadow-lg p-8 pt-15 grid gap-y-3">
+        <div class="flex bg-gray-100 rounded-lg overflow-hidden h-12">
+          <button type="button" routerLink="/login" class="w-1/2 h-10 mt-1 ms-1 rounded-xl font-semibold bg-white text-mainColor shadow cursor-pointer">
+            {{ 'LOGIN_PAGE.BUTTONS.TAB_LOGIN' | translate }}
+          </button>
+          <button type="button" routerLink="/register" class="w-1/2 h-10 font-bold text-gray-600 cursor-pointer hover:text-gray-900">
+            {{ 'LOGIN_PAGE.BUTTONS.TAB_REGISTER' | translate }}
+          </button>
+        </div>
+
+        <div>
+          <h2 class="font-extrabold text-2xl">{{ 'LOGIN_PAGE.HEADER' | translate }}</h2>
+          <p class="text-gray-400">{{ 'LOGIN_PAGE.SUBHEADER' | translate }}</p>
+        </div>
+
+        <div class="relative z-0 w-full group">
+          <input formControlName="login" type="email" name="email" id="email" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-mainColor peer" placeholder=" " required />
+          <label for="email" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-focus:inset-s-0 peer-focus:text-mainColor peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-100 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+            {{ 'LOGIN_PAGE.FIELDS.LOGIN_INPUT' | translate }}
+          </label>
+        </div>
+
+        @if (loginForm.get('login')?.invalid && loginForm.get('login')?.touched) {
+          <div class="flex ps-2 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle" role="alert">
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+              @if (loginForm.get('login')?.hasError('required')) { <li>{{ 'LOGIN_PAGE.ERRORS.REQUIRED' | translate }}</li> }
+              @else if (loginForm.get('login')?.hasError('minlength')) { <li>{{ 'LOGIN_PAGE.ERRORS.MINLENGTH' | translate }}</li> }
+            </ul>
+          </div>
+        }
+
+        <div class="relative z-0 w-full group">
+          <input #pass formControlName="password" type="password" name="password" id="password" class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-mainColor peer" placeholder=" " required />
+          <label for="password" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-focus:inset-s-0 peer-focus:text-mainColor peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-100 peer-focus:-translate-y-6 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+            {{ 'LOGIN_PAGE.FIELDS.PASSWORD' | translate }}
+          </label>
+          <span (click)="showPassword(pass)" class="absolute top-[30%] inset-e-0 -translate-y-1/2 cursor-pointer">
+            <i [class]="pass.type === 'password' ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i>
+          </span>
+        </div>
+
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <div class="flex ps-2 py-1 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle" role="alert">
+            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+              <li>{{ 'LOGIN_PAGE.ERRORS.PASS_REQUIRED' | translate }}</li>
+            </ul>
+          </div>
+        }
+
+        <button type="submit" class="text-white bg-mainColor box-border border border-transparent hover:bg-blue-950 focus:ring-4 focus:ring-mainColor-medium shadow-xs font-bold leading-5 rounded-base text-lg focus:outline-none disabled:bg-gray h-12">
+          {{ 'LOGIN_PAGE.BUTTONS.SUBMIT' | translate }}
+          @if (loading) { <i class="fas fa-spinner fa-spin"></i> }
+        </button>
+        <p class="text-center text-red-800 px-2">{{msgError}}</p>
+      </form>
+    </div>
+
+  </div>
+</section>

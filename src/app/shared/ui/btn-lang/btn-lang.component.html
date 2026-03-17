@@ -1,0 +1,11 @@
+<div class="flex items-center gap-1 ">
+  <button [class.bg-gray-400]="translateService.getCurrentLang()==='en'" (click)="change('en')" class="bg-gray-200 px-2 py-0.5 border rounded cursor-pointer">
+    English
+  </button>
+
+  <span>/</span>
+
+  <button [class.bg-gray-400]="translateService.getCurrentLang()==='ar'" (click)="change('ar')" class="bg-gray-200 px-2 py-0.5 border rounded cursor-pointer">
+    العربية
+  </button>
+</div>

@@ -1,0 +1,68 @@
+{
+  "BRANDING": {
+    "TITLE": "Route Posts",
+    "SUBTITLE": "Connect with friends and the world around you on Route Posts.",
+    "ABOUT": {
+      "LABEL": "About Route Academy",
+      "HEADING": "Egypt's Leading IT Training Center Since 2012",
+      "DESCRIPTION": "Route Academy is the premier IT training center in Egypt, established in 2012. We specialize in delivering high-quality training courses in programming, web development, and application development."
+    },
+    "STATS": {
+      "FOUNDED": "FOUNDED",
+      "GRADUATES": "GRADUATES",
+      "PARTNERS": "PARTNERS",
+      "BRANCHES": "BRANCHES",
+      "DIPLOMAS": "DIPLOMAS"
+    }
+  },
+  "LOGIN_PAGE": {
+    "HEADER": "Log in to Route Posts",
+    "SUBHEADER": "Log in and continue your social journey.",
+    "FIELDS": {
+      "LOGIN_INPUT": "Email or Username",
+      "PASSWORD": "Password"
+    },
+    "BUTTONS": {
+      "SUBMIT": "Log In",
+      "TAB_LOGIN": "Login",
+      "TAB_REGISTER": "Register"
+    },
+    "ERRORS": {
+      "REQUIRED": "Email or Username is required.",
+      "MINLENGTH": "Must be at least 3 characters.",
+      "PASS_REQUIRED": "Password is required."
+    }
+  },
+  "REGISTER_PAGE": {
+    "HEADER": "Create a new account",
+    "SUBHEADER": "It is quick and easy.",
+    "FIELDS": {
+      "FULL_NAME": "Full Name",
+      "USERNAME": "User Name",
+      "EMAIL": "Email address",
+      "GENDER": "Select gender",
+      "MALE": "Male",
+      "FEMALE": "Female",
+      "DOB": "Date of Birth",
+      "PASSWORD": "Password",
+      "CONFIRM_PASS": "Confirm password"
+    },
+    "BUTTONS": {
+      "SUBMIT": "Create New Account",
+      "TAB_LOGIN": "Login",
+      "TAB_REGISTER": "Register"
+    },
+    "ERRORS": {
+      "NAME_REQ": "Full Name is required.",
+      "NAME_MIN": "Name must be at least 3 characters",
+      "EMAIL_REQ": "Email is required.",
+      "EMAIL_INV": "Please enter a valid email address.",
+      "GENDER_REQ": "Please select your gender.",
+      "DOB_REQ": "Date of birth is required.",
+      "PASS_REQ": "Password is required.",
+      "PASS_PATTERN": "Must contain 8 chars, 1 upper, 1 lower, 1 number, 1 special",
+      "CONFIRM_REQ": "Please confirm your password.",
+      "MISMATCH": "Passwords do not match."
+    }
+  }
+}

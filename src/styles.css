@@ -1,1 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import 'ngx-toastr/toastr';
+
+@theme{
+  --color-mainColor:#00298d;
+  --color-secondColor:#f0f2f5;
+}
+
+@utility container{
+  margin-inline:auto;
+}
+
+body{
+   font-family: "SN Pro", sans-serif;
+  background-color: var(--color-secondColor);
+}
